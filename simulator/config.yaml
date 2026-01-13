@@ -1,0 +1,59 @@
+# Auction-Based Paid Impressions Allocation Simulator Configuration
+# Version: 1.0.0
+
+# Simulation metadata
+simulation:
+  name: "demo_simulation_001"
+  description: "Auction-based allocation test with demo data"
+  version: "1.0.0"
+
+# Input configuration
+inputs:
+  directory: "data/inputs/demo"
+  # Required files (must exist in directory):
+  # - factual_paid_impressions.csv
+  # - ad_placer_budgets.csv
+
+# Output configuration
+outputs:
+  directory: "data/outputs"
+  # Generated files:
+  # - comparison_per_user.csv
+  # - supply_conservation.csv
+  # - aggregate_metrics.csv
+  # - budget_validation.csv
+
+# Logging configuration
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR
+  console: true
+  file: null  # Set to filename to enable file logging (e.g., "simulation.log")
+
+# Algorithm parameters
+algorithm:
+  # Time bucket duration in minutes
+  bucket_duration_minutes: 60
+  
+  # Budget pacing formula: remaining_budget / max(remaining_time_pressure, 1)
+  # No additional parameters needed (formula is fixed)
+
+# Validation strictness
+validation:
+  # Fail simulation if supply conservation violated
+  enforce_supply_conservation: true
+  
+  # Fail simulation if budget constraints violated
+  enforce_budget_constraints: true
+  
+  # Epsilon for floating point comparisons
+  float_epsilon: 0.01
+
+# Demo data generation (used by generate_demo_data.py)
+demo:
+  num_users: 20
+  num_categories: 5
+  num_buckets: 24
+  start_date: "2025-01-06T00:00:00Z"
+  budget_range: [200.0, 3000.0]
+  seed: 42  # Random seed for reproducibility
+

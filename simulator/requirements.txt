@@ -1,0 +1,17 @@
+# Auction-Based Allocation Simulator - Dependencies
+# Python >= 3.10 required
+
+# Data processing and CSV handling
+pandas>=2.0.0
+
+# Testing framework
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Type checking (development)
+mypy>=1.0.0
+
+# Code quality (development)
+black>=23.0.0
+flake8>=6.0.0
+
